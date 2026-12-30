@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Marginalia</string>
+    <string name="cd_marginalia_logo">Marginalia open book logo</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_atmosphere">Atmosphere</string>
+    <string name="action_scan_device">Scan Device</string>
+    <string name="action_scan_folder">Scan Folder</string>
+    <string name="action_import_book">Import Book</string>
+    <string name="action_read">Read</string>
+    <string name="notification_channel_ambient">Ambient Soundscape</string>
+    <string name="notification_channel_ambient_desc">Keeps calm reading room sounds playing in the background</string>
+    <string name="preloader_credit">made in Bahrain 🇧🇭 with love\nby @spritelovermoh</string>
+</resources>

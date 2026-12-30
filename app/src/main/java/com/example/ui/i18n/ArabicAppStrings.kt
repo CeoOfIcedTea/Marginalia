@@ -1,0 +1,811 @@
+package com.example.ui.i18n
+
+import com.example.audio.AmbientCategory
+import com.example.data.model.AppLanguage
+import com.example.data.model.BlueLightFilterPreset
+import com.example.data.model.LibraryFilterTab
+import com.example.data.model.PageFlipStyle
+import com.example.data.model.ReaderFontChoice
+import com.example.data.model.ReaderMarginSize
+import com.example.data.model.ReaderPaperTheme
+import com.example.data.model.ShelfCoverSize
+import com.example.data.model.SortOption
+import com.example.data.model.TapZoneMode
+import com.example.reader.SupportedLanguage
+
+/**
+ * Refined, natural Arabic localization tailored to literary reading, audio ambience, and UI context.
+ * Note: The preloader remains strictly in English and LTR outside this provider.
+ */
+object ArabicAppStrings : AppStrings {
+    override val language: AppLanguage = AppLanguage.ARABIC
+
+    /** Formats a count using standard Arabic singular/dual/plural rules. */
+    private fun arabicCount(
+        count: Int,
+        zero: String,
+        one: String,
+        two: String,
+        few: String,
+        many: String,
+        other: String
+    ): String {
+        val n = count.coerceAtLeast(0)
+        return when {
+            n == 0 -> zero
+            n == 1 -> one
+            n == 2 -> two
+            n % 100 in 3..10 -> "$n $few"
+            n % 100 in 11..99 -> "$n $many"
+            else -> "$n $other"
+        }
+    }
+
+    // Common actions
+    override val actionCancel = "إلغاء"
+    override val actionClose = "إغلاق"
+    override val actionSave = "حفظ"
+    override val actionDelete = "حذف"
+    override val actionDone = "تم"
+    override val actionApply = "تطبيق"
+    override val actionReset = "إعادة ضبط"
+    override val actionRetry = "إعادة المحاولة"
+    override val actionRefresh = "تحديث"
+    override val actionCopy = "نسخ"
+    override val actionShare = "مشاركة"
+    override val actionRemove = "إزالة"
+    override val actionCreate = "إنشاء"
+    override val actionMove = "نقل"
+    override val actionAll = "الكل"
+    override val actionDeselect = "إلغاء التحديد"
+    override val actionBack = "رجوع"
+    override val actionOpen = "فتح"
+    override val actionDefine = "المعنى"
+    override val actionSelectAll = "تحديد الكل"
+    override val actionLookup = "بحث عن المعنى"
+    override val actionClear = "مسح"
+    override val actionNext = "التالي"
+    override val actionPrevious = "السابق"
+    override val actionUndo = "تراجع"
+    override val actionRedo = "إعادة"
+    override val actionEdit = "تعديل"
+    override val actionSearch = "بحث"
+    override val actionTranslate = "ترجمة"
+    override val actionGo = "انتقال"
+    override val actionOk = "حسناً"
+    override val actionAdd = "إضافة"
+    override val actionStop = "إيقاف"
+    override val actionPause = "إيقاف مؤقت"
+    override val actionPlay = "تشغيل"
+    override val actionResume = "متابعة"
+    override val actionCustom = "مخصّص"
+
+    // App Shell & Navigation
+    override val tabLibrary = "المكتبة"
+    override val tabAtmosphere = "الأجواء"
+    override val storagePermTitle = "الوصول إلى ملفات الجهاز"
+    override val storagePermBody = "اسمح لتطبيق Marginalia بالوصول إلى مساحة التخزين وبطاقة الذاكرة ليعثر على كتبك ومستنداتك تلقائياً دون عناء."
+    override val storagePermAllow = "السماح بالوصول"
+    override val storagePermPickFolder = "اختيار مجلّد"
+    override val storagePermNotNow = "ليس الآن"
+
+    // Library & Header
+    override val librarySearchCd = "ابحث في مكتبتك"
+    override val libraryMultiSelectCd = "تحديد أكثر من كتاب"
+    override val libraryAtmosphereCd = "الأجواء والأصوات المهدّئة"
+    override val libraryStudioCd = "استوديو القراءة"
+    override val librarySortCd = "ترتيب الكتب"
+    override val libraryAddCd = "إضافة كتب أو مستندات"
+    override val librarySelectShort = "تحديد"
+    override val libraryStudioShort = "الاستوديو"
+    override val librarySortShort = "ترتيب"
+    override val librarySearchPlaceholder = "ابحث بالعنوان أو المؤلف أو الصيغة…"
+    override val libraryAllBooksChip = "جميع الكتب"
+    override val libraryFavoritesChip = "الكتب المفضّلة"
+    override val libraryCategoryChip = "تصنيف"
+    override val libraryScanDevice = "فحص ملفات الجهاز"
+    override val libraryScanFolder = "فحص مجلّد محدّد"
+    override val libraryOpenAnyFile = "استيراد ملف من الجهاز"
+    override val libraryExitMultiSelectCd = "إنهاء وضع التحديد"
+    override val libraryContinueReading = "أكمل قراءتك"
+    override val libraryResumeReadingCd = "متابعة قراءة الكتاب"
+    override val libraryShuffleShelf = "ترتيب عشوائي"
+    override val libraryUnshuffleShelf = "استعادة الترتيب"
+    override val libraryBookRoulette = "اختر لي كتاباً"
+    override val librarySwitchToLight = "التبديل إلى الوضع النهاري"
+    override val librarySwitchToDark = "التبديل إلى الوضع الليلي"
+    override val librarySortAscSuffix = " (تصاعدي)"
+    override val librarySortDescSuffix = " (تنازلي)"
+    override val libraryDeleteSelectedTitle = "إزالة الكتب المحدّدة؟"
+    override val libraryEmptyTitle = "مكتبتك جاهزة لاستقبال كتبك"
+    override val libraryEmptyFilteredTitle = "لم نعثر على كتب مطابقة"
+    override val libraryEmptyBody = "افحص ذاكرة الجهاز أو بطاقة الذاكرة لاستيراد كتب PDF وEPUB وDOCX وMarkdown وغيرها بسهولة."
+    override val libraryEmptyFilteredBody = "جرّب مسح عوامل التصفية أو البحث بعنوان أو مؤلف أو صيغة أخرى."
+    override val libraryResetSearchFilters = "إظهار جميع الكتب"
+    override val libraryScanningStorage = "جارٍ البحث عن كتبك…"
+    override val libraryScanDeviceButton = "فحص ملفات الجهاز"
+    override val libraryScanFolderButton = "اختيار مجلّد"
+    override val libraryOpenFileButton = "استيراد ملف"
+    override val libraryCategoriesTitle = "تصنيفات المكتبة"
+    override val libraryNewCategoryLabel = "اسم التصنيف الجديد"
+    override val libraryPresetSwatches = "ألوان مقترحة"
+    override val libraryCustomColorMixer = "مزج لون خاص"
+    override val libraryExistingCategoriesHint = "تصنيفاتك الحالية (اضغط لإزالة أي تصنيف)"
+    override val libraryMoveCategoryTitle = "نقل الكتب المحدّدة إلى تصنيف"
+    override val libraryUnassignedCategory = "بدون تصنيف"
+    override val colorRed = "أحمر"
+    override val colorGreen = "أخضر"
+    override val colorBlue = "أزرق"
+
+    override fun volumeCountLabel(count: Int) = arabicCount(
+        count = count,
+        zero = "لا توجد كتب",
+        one = "كتاب واحد",
+        two = "كتابان",
+        few = "كتب",
+        many = "كتاباً",
+        other = "كتاب"
+    )
+
+    override fun pagesLeftLabel(pages: Int) = when {
+        pages <= 0 -> "أتممت الكتاب"
+        pages == 1 -> "بقيت صفحة واحدة"
+        pages == 2 -> "بقيت صفحتان"
+        pages % 100 in 3..10 -> "بقيت $pages صفحات"
+        else -> "بقيت $pages صفحة"
+    }
+
+    override fun selectedCountLabel(count: Int) = when {
+        count <= 0 -> "لم يُحدَّد أي كتاب"
+        count == 1 -> "كتاب واحد محدّد"
+        count == 2 -> "كتابان محدّدان"
+        count % 100 in 3..10 -> "$count كتب محدّدة"
+        count % 100 in 11..99 -> "$count كتاباً محدّداً"
+        else -> "$count كتاب محدّد"
+    }
+
+    override fun deleteSelectedBody(count: Int) = when {
+        count <= 1 -> "سيُزال هذا الكتاب من مكتبتك داخل التطبيق، بينما يبقى الملف الأصلي محفوظاً على جهازك."
+        count == 2 -> "سيُزال هذان الكتابان من مكتبتك داخل التطبيق، بينما يبقى الملفان الأصليان محفوظين على جهازك."
+        count % 100 in 3..10 -> "ستُزال $count كتب من مكتبتك داخل التطبيق، بينما تبقى ملفاتها الأصلية محفوظة على جهازك."
+        count % 100 in 11..99 -> "سيُزال $count كتاباً من مكتبتك داخل التطبيق، بينما تبقى ملفاتها الأصلية محفوظة على جهازك."
+        else -> "سيُزال $count كتاب من مكتبتك داخل التطبيق، بينما تبقى ملفاتها الأصلية محفوظة على جهازك."
+    }
+
+    // ViewModel notices
+    override val noticeScanLimited = "اكتمل الفحص مع صلاحيات وصول محدودة للتخزين."
+    override val noticeImagesRejected = "لا يمكن إضافة الصور المنفصلة إلى رف الكتب."
+    override val noticeImportFailed = "تعذّر استيراد الملف المختار."
+    override val noticeNoDocsFound = "لم نعثر على مستندات تلقائياً. جرّب اختيار مجلّد أو استيراد ملف مباشرة."
+    override fun noticeAddedDocs(added: Int, skippedImages: Boolean): String {
+        val base = when {
+            added <= 1 -> "أُضيف كتاب واحد إلى مكتبتك"
+            added == 2 -> "أُضيف كتابان إلى مكتبتك"
+            added % 100 in 3..10 -> "أُضيفت $added كتب إلى مكتبتك"
+            added % 100 in 11..99 -> "أُضيف $added كتاباً إلى مكتبتك"
+            else -> "أُضيف $added كتاب إلى مكتبتك"
+        }
+        return if (skippedImages) "$base (تم تجاهل الصور)." else "$base."
+    }
+    override fun noticeScanAdded(added: Int, total: Int) = when {
+        added <= 1 -> "أُضيف كتاب جديد واحد (الإجمالي: $total)."
+        added == 2 -> "أُضيف كتابان جديدان (الإجمالي: $total)."
+        added % 100 in 3..10 -> "أُضيفت $added كتب جديدة (الإجمالي: $total)."
+        added % 100 in 11..99 -> "أُضيف $added كتاباً جديداً (الإجمالي: $total)."
+        else -> "أُضيف $added كتاب جديد (الإجمالي: $total)."
+    }
+    override fun noticeScanUpToDate(total: Int) =
+        "مكتبتك محدّثة بالكامل • ${volumeCountLabel(total)}."
+    override fun noticeBookNotFoundForQuote(title: String) = "لم نعثر على كتاب «$title» في مكتبتك."
+
+    // Reader Studio Sheet
+    override val studioTitle = "استوديو القراءة"
+    override val studioSubtitle = "خصّص مكتبتك، وتابع إنجازاتك، واستعد اقتباساتك"
+    override val studioTabStudio = "الاستوديو"
+    override val studioTabStats = "الإحصاءات"
+    override val studioTabQuotes = "الاقتباسات"
+    override val studioAppearanceLabel = "المظهر والترتيب"
+    override val studioThemeTitle = "المظهر"
+    override val studioThemeLightLabel = "فاتح"
+    override val studioThemeDarkLabel = "داكن"
+    override val studioThemeDarkSubtitle = "مظهر ليلي داكن ومريح للعين"
+    override val studioThemeLightSubtitle = "مظهر نهاري هادئ وصافٍ"
+    override val studioLanguageTitle = "لغة التطبيق"
+    override val studioLanguageSubtitle = "بدّل لغة الواجهة ومعلومات الكتب بين العربية والإنجليزية"
+    override val studioCoverSizeTitle = "حجم الأغلفة على الرف"
+    override val studioCoverBadgesTitle = "إظهار شارات الصيغة والتقدّم"
+    override val studioCoverBadgesSubtitle = "عرض مؤشرات أنيقة ومختصرة فوق الأغلفة"
+    override val studioDiscoveryWellnessLabel = "الاكتشاف وراحة العين"
+    override val studioRouletteSubtitle = "دع التطبيق يرشّح لك كتاباً لم تقرأه بعد"
+    override val studioEyeBreakTitle = "استراحة العين (20-20-20)"
+    override val studioEyeBreakSubtitle = "تمرين تنفّس قصير يريح بصرك بين الفصول"
+    override val studioStatTotalBooks = "الكتب"
+    override val studioStatFinished = "المكتملة"
+    override val studioStatPagesRead = "الصفحات المقروءة"
+    override val studioStatTimeSpent = "وقت القراءة"
+    override val studioStatBookmarks = "العلامات"
+    override val studioStatMarginNotes = "الملاحظات"
+    override val studioQuotesEmptyTitle = "لا توجد اقتباسات محفوظة بعد"
+    override val studioQuotesEmptyBody = "أثناء القراءة، افتح أدوات القارئ واختر «حفظ اقتباس» للاحتفاظ بكل عبارة تستوقفك."
+    override val studioShareQuoteTitle = "مشاركة اقتباس"
+    override val studioOpenBookCd = "افتح الكتاب عند موضع هذا الاقتباس"
+    override val studioShareQuoteCd = "مشاركة الاقتباس"
+    override val studioDeleteQuoteCd = "حذف الاقتباس"
+    override val studioMinutesShort = "د"
+    override val studioHoursShort = "س"
+    override fun studioPageLabel(page: Int) = "ص $page"
+
+    // Book Detail Modal & Edit Dialog
+    override val detailUnknownAuthor = "مؤلف غير معروف"
+    override val detailFavoriteCd = "إضافة إلى المفضّلة"
+    override val detailUnfavoriteCd = "إزالة من المفضّلة"
+    override val detailEditCd = "تعديل بيانات الكتاب"
+    override val detailShareCd = "مشاركة تفاصيل الكتاب"
+    override val detailAiOverviewTitle = "نبذة عن الكتاب"
+    override val detailAiOverviewRefreshCd = "تحديث النبذة"
+    override val detailAiOverviewGenerating = "جارٍ إعداد نبذة عن الكتاب…"
+    override val detailAiOverviewPlaceholder = "اضغط على «عرض النبذة» لتحصل على تعريف وافٍ وسلس بمحتوى الكتاب."
+    override val detailAiOverviewGenerate = "عرض النبذة"
+    override val detailReadingProgress = "تقدّمك في القراءة"
+    override val detailStatusCompleted = "مكتمل"
+    override val detailStatusInProgress = "قيد القراءة"
+    override val detailStatusNotStarted = "غير مقروء"
+    override val detailPagesReadLabel = "الصفحات المقروءة"
+    override val detailPagesLeftLabel = "الصفحات المتبقية"
+    override val detailTotalPagesLabel = "إجمالي الصفحات"
+    override val detailEstTimeLeft = "المدة التقريبية لإتمامه"
+    override val detailReadNow = "اقرأ الآن"
+    override val detailContinueReading = "تابع القراءة"
+    override val detailReadAgain = "أعد القراءة"
+    override val detailQuickJump = "انتقال سريع"
+    override val detailStartPage = "البداية"
+    override val detailMiddlePage = "المنتصف"
+    override val detailLastReadPage = "موضع توقّفك"
+    override val detailShelfCategory = "تصنيف الرف"
+    override val detailNoCategory = "بدون تصنيف"
+    override val detailFileDetails = "بيانات الملف"
+    override val detailFormatLabel = "الصيغة"
+    override val detailSizeLabel = "الحجم"
+    override val detailLocationLabel = "مكان الملف"
+    override val detailResetProgress = "إعادة التقدّم"
+    override val detailRemoveFromLibrary = "إزالة من المكتبة"
+    override val detailResetConfirmTitle = "إعادة التقدّم إلى البداية؟"
+    override val detailResetConfirmBody = "سيعود بك الكتاب إلى الصفحة الأولى، مع بقاء جميع ملاحظاتك وعلاماتك المرجعية محفوظة."
+    override val detailDeleteConfirmTitle = "إزالة الكتاب من المكتبة؟"
+    override val detailDeleteConfirmBody = "سيُزال الكتاب من التطبيق فقط، ولن يُحذف الملف الأصلي من جهازك."
+    override val detailShareSubject = "تفاصيل كتاب"
+    override val detailEditDialogTitle = "تعديل بيانات الكتاب"
+    override val detailEditTitleLabel = "عنوان الكتاب"
+    override val detailEditAuthorLabel = "المؤلف"
+    override val detailEditSpineColor = "لون الغلاف"
+    override val detailEditAccentColor = "اللون الثانوي"
+    override val detailEditCustomSpine = "لون مخصّص للغلاف"
+    override val detailEditCustomAccent = "لون ثانوي مخصّص"
+    override val detailEditSave = "حفظ التعديلات"
+    override fun detailMinutesEstimate(minutes: Int) = "$minutes د"
+    override fun detailHoursMinutesEstimate(hours: Int, minutes: Int) = "$hours س و$minutes د"
+    override fun detailPageOfTotal(current: Int, total: Int) = "صفحة $current من $total"
+
+    // Soundscape / Atmosphere Screen
+    override val soundscapeTitle = "الأجواء"
+    override val soundscapeSubtitle = "أصوات هادئة ترافق قراءتك وتحكّم بموسيقاك"
+    override val soundscapeBackCd = "العودة إلى المكتبة"
+    override val soundscapeEyeBreakCd = "استراحة العين"
+    override val soundscapePhoneMusicTitle = "ما يُشغَّل الآن على جهازك"
+    override val soundscapeNoAccessTitle = "تحكّم بموسيقاك دون مغادرة الكتاب"
+    override val soundscapeNoAccessBody = "امنح التطبيق إذن الوصول إلى الإشعارات لتشغيل المقاطع أو إيقافها وتخطّيها من Spotify وApple Music وغيرها."
+    override val soundscapeGrantAccess = "تفعيل الإذن"
+    override val soundscapeNothingPlaying = "لا يُشغَّل أي مقطع الآن"
+    override val soundscapeNothingPlayingBody = "شغّل موسيقاك في أي تطبيق لتظهر أزرار التحكّم هنا مباشرة."
+    override val soundscapeRefreshPlayer = "تحديث"
+    override val soundscapePrevTrackCd = "المقطع السابق"
+    override val soundscapeNextTrackCd = "المقطع التالي"
+    override val soundscapePlayCd = "تشغيل"
+    override val soundscapePauseCd = "إيقاف مؤقت"
+    override val soundscapeFaceClassic = "كلاسيكي"
+    override val soundscapeFaceVinyl = "أسطوانة"
+    override val soundscapeFaceMp3 = "MP3"
+    override val soundscapeStatusPlaying = "يُشغَّل"
+    override val soundscapeStatusPaused = "متوقّف مؤقتاً"
+    override val soundscapeAmbientPauseCd = "إيقاف الأصوات مؤقتاً"
+    override val soundscapeAmbientPlayCd = "استئناف الأصوات"
+    override val soundscapeMasterMixer = "مازج الأصوات"
+    override val soundscapeActiveSoundsNone = "اختر صوتاً أو أكثر من الأسفل لمزج أجوائك الخاصة"
+    override val soundscapeStopAll = "إيقاف الكل"
+    override val soundscapeMasterVolume = "مستوى الصوت العام"
+    override val soundscapeSleepTimer = "مؤقّت النوم"
+    override val soundscapeSleepOff = "مُعطّل"
+    override val soundscapePresetsTitle = "مشاهد صوتية جاهزة"
+    override val soundscapeAllCategories = "الكل"
+    override val soundscapeSoundLibrary = "مكتبة الأصوات"
+    override val soundscapeMiniActive = "الأصوات الهادئة تعمل الآن"
+    override val soundscapeMiniPaused = "الأصوات الهادئة متوقّفة مؤقتاً"
+    override val soundscapeMiniTapHint = "اضغط للضبط"
+    override fun soundscapeActiveCount(count: Int) = when {
+        count <= 0 -> "لا توجد أصوات قيد التشغيل"
+        count == 1 -> "صوت واحد قيد التشغيل"
+        count == 2 -> "صوتان متناغمان"
+        count % 100 in 3..10 -> "$count أصوات متناغمة"
+        count % 100 in 11..99 -> "$count صوتاً متناغماً"
+        else -> "$count صوت متناغم"
+    }
+    override fun soundscapeSleepRemaining(formatted: String) = "يخفت الصوت تلقائياً خلال $formatted"
+    override fun soundscapeMinutesPreset(minutes: Int) = "$minutes د"
+
+    // Diagnostics Dialog
+    override val diagTitle = "تشخيص Firebase App Check"
+    override val diagSubtitle = "التحقّق من اتصال جلب نبذات الكتب"
+    override val diagStatusLabel = "الحالة"
+    override val diagModeLabel = "المزوّد"
+    override val diagProjectLabel = "معرّف المشروع"
+    override val diagAppIdLabel = "معرّف التطبيق"
+    override val diagTokenStatusOk = "الاتصال سليم"
+    override val diagTokenStatusError = "تعذّر إصدار رمز التحقّق"
+    override val diagTokenPreviewLabel = "معاينة الرمز"
+    override val diagRefreshToken = "تحديث الرمز"
+    override val diagRefreshing = "جارٍ التحديث…"
+    override val diagCopyReport = "نسخ التقرير"
+    override val diagCopiedNotice = "نُسخ تقرير التشخيص إلى الحافظة."
+    override val diagClose = "إغلاق"
+    override val diagSetupHint = "تحقّق من اتصالك بالإنترنت أو راجع إعدادات App Check في لوحة تحكّم Firebase."
+
+    // Reader Screen HUD & States
+    override val readerLoadingDocument = "جارٍ فتح الكتاب…"
+    override val readerCouldNotOpen = "تعذّر فتح هذا المستند."
+    override val readerCloseReader = "إغلاق القارئ"
+    override val readerBackCd = "العودة إلى المكتبة"
+    override val readerRotateLeftCd = "تدوير لليسار 90°"
+    override val readerRotateRightCd = "تدوير لليمين 90°"
+    override val readerRotateCd = "تدوير الصفحة"
+    override val readerSinglePageCd = "عرض صفحة واحدة"
+    override val readerDualPageCd = "عرض صفحتين متقابلتين"
+    override val readerListenCd = "قراءة صوتية"
+    override val readerStopListeningCd = "إيقاف القراءة الصوتية"
+    override val readerMarkupCd = "التظليل والرسم"
+    override val readerSnippetCd = "أخذ قصاصة"
+    override val snippetTitle = "قصاصة الصفحة"
+    override val snippetCropTool = "قصّ"
+    override val snippetPenTool = "قلم"
+    override val snippetHighlightTool = "تظليل"
+    override val snippetEraserTool = "ممحاة"
+    override val snippetReset = "إعادة ضبط"
+    override val snippetUndo = "تراجع"
+    override val snippetClearInk = "مسح"
+    override val snippetSave = "حفظ"
+    override val snippetSaving = "جارٍ الحفظ…"
+    override val snippetSavedMessage = "تم حفظ القصاصة في الصور/Marginalia"
+    override val snippetSaveFailedMessage = "تعذّر حفظ القصاصة. حاول مرة أخرى."
+    override val snippetHint = "اسحب الزوايا لتغيير الحجم • قرّب بإصبعيك للتكبير والتحريك"
+    override val snippetBarLabel = "شريط التوثيق"
+    override val snippetBarOff = "بدون"
+    override val snippetBarWhite = "أبيض"
+    override val snippetBarBlack = "أسود"
+    override val snippetReadInMarginalia = "Read in Marginalia"
+    override val snippetFreehandMode = "حرّ"
+    override val snippetStraightLineMode = "مستقيم"
+    override val snippetPickCustomColor = "اختيار لون مخصّص"
+    override val readerToolsCd = "أدوات القارئ"
+    override val readerBookmarkCd = "إضافة علامة مرجعية"
+    override val readerRemoveBookmarkCd = "إزالة العلامة المرجعية"
+    override val readerSearchCd = "بحث داخل الكتاب"
+    override val readerDictionaryCd = "القاموس والبحث"
+    override val readerNotesCd = "الفهرس والملاحظات"
+    override val readerSettingsCd = "إعدادات المظهر"
+    override val readerProgressLeftLabel = "متبقّي"
+    override val readerProgressDone = "اكتمل الكتاب"
+    override val readerSpeakingLabel = "يقرأ الآن"
+    override val readerResetZoom = "إعادة الحجم"
+    override val readerStickyNoteAdded = "أُضيفت ملاحظة لاصقة على الصفحة"
+    override val readerBookmarkAdded = "حُفظت العلامة المرجعية"
+    override val readerBookmarkRemoved = "أُزيلت العلامة المرجعية"
+    override val readerQuoteSaved = "حُفظ الاقتباس في الاستوديو"
+    override val readerWordSaved = "أُضيفت الكلمة إلى مفرداتك"
+    override val readerNoteSaved = "حُفظت الملاحظة"
+    override val readerNoteDeleted = "حُذفت الملاحظة"
+    override val readerCopiedText = "نُسخ النص إلى الحافظة"
+    override val readerTtsUnavailable = "ميزة القراءة الصوتية غير متاحة على هذا الجهاز."
+    override val readerHighlightAdded = "تم تظليل المقطع"
+    override val readerDrawingSaved = "حُفظ الرسم"
+    override val readerDualSpreadLabel = "صفحتان"
+    override val readerSinglePageLabel = "صفحة"
+    override val readerTapToSelectHint = "اضغط مطوّلاً على النص لتحديده أو تظليله أو معرفة معناه"
+    override val readerPageLabel = "صفحة"
+    override fun readerPageOfTotal(current: Int, total: Int) = "صفحة $current من $total"
+    override fun readerSpreadOfTotal(start: Int, end: Int, total: Int) = "الصفحتان $start–$end من $total"
+    override fun readerZoomPercent(percent: Int) = "$percent%"
+
+    // Reader Options Sheet
+    override val optionsTitle = "مظهر القراءة"
+    override val optionsPaperToneUi = "لون الورق والواجهة"
+    override val optionsPaperToneUiHint = "يضبط لون أشرطة القارئ وقوائمه وخلفية الكتب النصّية"
+    override val optionsPdfBackground = "خلفية صفحات PDF"
+    override val optionsPdfBackgroundHint = "يضبط اللون خلف صفحات PDF والكتب المصوّرة بشكل مستقل عن لون الواجهة"
+    override val optionsBrightness = "سطوع الشاشة"
+    override val optionsBrightnessSystem = "سطوع النظام"
+    override val optionsBlueLightFilter = "مرشّح الإضاءة الدافئة"
+    override val optionsTypography = "الخط والتنسيق"
+    override val optionsFontSize = "حجم الخط"
+    override val optionsLineSpacing = "تباعد الأسطر"
+    override val optionsLetterSpacing = "تباعد الحروف"
+    override val optionsParagraphSpacing = "المسافة بين الفقرات"
+    override val optionsMargins = "الهوامش"
+    override val optionsJustifyText = "ضبط محاذاة النص"
+    override val optionsPageTurn = "تقليب الصفحات"
+    override val optionsPageFlipStyle = "تأثير التقليب"
+    override val optionsTapZones = "مناطق اللمس"
+    override val optionsVolumeKeys = "التقليب بزرَّي الصوت"
+    override val optionsHapticTurn = "اهتزاز خفيف عند التقليب"
+    override val optionsDualPageMode = "عرض صفحتين متقابلتين"
+    override val optionsReadingComfort = "راحة العين والتركيز"
+    override val optionsBionicFocus = "التركيز البصري"
+    override val optionsBionicFocusSubtitle = "يُبرز بدايات الكلمات لتسريع التقاطها أثناء القراءة"
+    override val optionsReadingRuler = "مسطرة التركيز"
+    override val optionsReadingRulerSubtitle = "شريط قابل للسحب يعينك على متابعة السطر الحالي"
+    override val optionsRulerDark = "شريط داكن"
+    override val optionsRulerLight = "شريط فاتح"
+    override val optionsEInkMode = "نمط الحبر الإلكتروني"
+    override val optionsEInkModeSubtitle = "تدرّج رمادي عالي التباين يضاهي شاشات القراءة"
+    override val optionsInvertPdf = "عكس ألوان الصفحات"
+    override val optionsInvertPdfSubtitle = "يعكس الصفحات البيضاء الساطعة إلى داكنة لقراءة مريحة ليلاً"
+    override val optionsKeepScreenOn = "إبقاء الشاشة مضاءة"
+    override val optionsShowPageChrome = "إظهار شريط الصفحة"
+    override val optionsShowPageChromeSubtitle = "عرض رقم الصفحة ومؤشّر التقدّم أسفل الشاشة"
+    override val optionsTtsSpeed = "سرعة القراءة الصوتية"
+    override val optionsResetDefaults = "استعادة الإعدادات الافتراضية"
+
+    // Reader Contents / Bookmarks / Notes / Search / Jump Sheets
+    override val sheetTabContents = "الفهرس"
+    override val sheetTabBookmarks = "العلامات"
+    override val sheetTabNotes = "الملاحظات"
+    override val sheetNoContents = "لا يتضمّن هذا الملف فهرس فصول مدمجاً."
+    override val sheetNoBookmarks = "لا توجد علامات مرجعية بعد. اضغط على أيقونة العلامة لحفظ أي صفحة."
+    override val sheetNoNotes = "لا توجد ملاحظات على الهوامش بعد. دوّن فكرتك بالأسفل."
+    override val sheetAddNotePlaceholder = "اكتب ملاحظتك على هذه الصفحة…"
+    override val sheetAddNoteButton = "حفظ الملاحظة"
+    override val sheetDeleteNoteCd = "حذف الملاحظة"
+    override val sheetGoToPageTitle = "انتقال إلى صفحة"
+    override val sheetGoToPageHint = "أدخل رقم الصفحة"
+    override val sheetJumpButton = "انتقال"
+    override val sheetSearchBookTitle = "ابحث داخل الكتاب"
+    override val sheetSearchBookPlaceholder = "ابحث عن كلمة أو عبارة…"
+    override val sheetSearchEmpty = "لم نعثر على نتائج مطابقة في هذا الكتاب."
+    override val sheetSearching = "جارٍ البحث…"
+    override fun sheetSearchMatchesCount(count: Int) = arabicCount(
+        count = count,
+        zero = "لا توجد نتائج",
+        one = "نتيجة واحدة",
+        two = "نتيجتان",
+        few = "نتائج",
+        many = "نتيجةً",
+        other = "نتيجة"
+    )
+
+    // Reader Tools Dock, Collect Quote & Eye Rest
+    override val toolsTitle = "أدوات القارئ"
+    override val toolsSubtitle = "التعليقات، البحث عن المعاني، وراحة القراءة"
+    override val toolsListenTts = "قراءة صوتية"
+    override val toolsStopTts = "إيقاف الصوت"
+    override val toolsAddStickyNote = "ملاحظة لاصقة"
+    override val toolsMarkupDraw = "التظليل والرسم"
+    override val toolsCollectQuote = "حفظ اقتباس"
+    override val toolsDictionaryWeb = "القاموس"
+    override val toolsSearchBook = "بحث في النص"
+    override val toolsJumpToPage = "انتقال لصفحة"
+    override val toolsEyeBreak = "استراحة العين"
+    override val toolsAmbientSound = "الأجواء"
+    override val toolsHighlightSelection = "تظليل"
+    override val toolsRotatePage = "تدوير"
+    override val quoteDialogTitle = "حفظ اقتباس"
+    override val quoteDialogHint = "الصق أو اكتب العبارة التي استوقفتك…"
+    override val quoteDialogSave = "حفظ الاقتباس"
+    override val eyeRestTitle = "استراحة العين (20-20-20)"
+    override val eyeRestSubtitle = "انظر إلى نقطة بعيدة وتنفّس بهدوء"
+    override val eyeRestInhale = "خذ شهيقاً هادئاً…"
+    override val eyeRestHold = "احبس أنفاسك للحظة…"
+    override val eyeRestExhale = "أخرج زفيراً بطيئاً…"
+    override val eyeRestDone = "العودة للقراءة"
+    override fun eyeRestSecondsLeft(seconds: Int) = when {
+        seconds <= 0 -> "اكتملت الاستراحة"
+        seconds == 1 -> "بقيت ثانية واحدة"
+        seconds == 2 -> "بقيت ثانيتان"
+        seconds % 100 in 3..10 -> "بقيت $seconds ثوانٍ"
+        else -> "بقيت $seconds ثانية"
+    }
+
+    // Dictionary & In-App Browser
+    override val dictTitle = "القاموس والبحث"
+    override val dictTabDictionary = "القاموس"
+    override val dictTabWeb = "الويب"
+    override val dictTabVocab = "مفرداتي"
+    override val dictSearchPlaceholder = "اكتب كلمة لمعرفة معناها أو ترجمتها…"
+    override val dictLanguageLabel = "اللغة"
+    override val dictAutoDetected = "تعرّف تلقائي"
+    override val dictSaveToVocab = "حفظ في مفرداتي"
+    override val dictSavedToVocab = "محفوظة"
+    override val dictTranslationsTitle = "المقابل بالإنجليزية"
+    override val dictDefinitionsTitle = "المعاني"
+    override val dictExampleTitle = "مثال"
+    override val dictSynonymsTitle = "مرادفات"
+    override val dictAiContextTitle = "المعنى في هذه الصفحة"
+    override val dictAiContextButton = "توضيح في السياق"
+    override val dictLookingUp = "جارٍ البحث عن المعنى…"
+    override val dictNoResultTitle = "افهم أي كلمة فوراً"
+    override val dictNoResultBody = "يدعم العربية والإنجليزية ولغات عالمية متعدّدة مع ترجمة فورية دقيقة."
+    override val dictVocabEmptyTitle = "قائمة مفرداتك فارغة"
+    override val dictVocabEmptyBody = "احفظ الكلمات الجديدة أثناء القراءة لتبني معجمك الشخصي."
+    override val dictOpenInWeb = "البحث في الويب"
+    override val dictModeAuto = "تلقائي"
+    override val dictModeEnToAr = "إنجليزي ← عربي"
+    override val dictModeArToEn = "عربي ← إنجليزي"
+    override val dictModeArToAr = "عربي ← عربي"
+    override val dictArabicEquivalentsTitle = "المعنى بالعربية"
+    override val dictPlaceholderEnToAr = "اكتب كلمة إنجليزية لترجمتها ومعناها بالعربية…"
+    override val dictPlaceholderArToEn = "اكتب كلمة عربية لترجمتها ومعناها بالإنجليزية…"
+    override val dictPlaceholderArToAr = "اكتب كلمة عربية لمعرفة معناها وجذرها ومرادفاتها…"
+    override val dictBtnToArabic = "إلى العربية"
+    override val dictBtnToEnglish = "إلى الإنجليزية"
+    override val dictBtnArDefinition = "معجم عربي"
+    override val dictBtnArToAr = "عربي ← عربي"
+    override val browserUrlPlaceholder = "ابحث أو أدخل رابطاً…"
+    override val browserBackCd = "رجوع"
+    override val browserForwardCd = "تقدّم"
+    override val browserReloadCd = "إعادة التحميل"
+    override val browserExternalCd = "فتح في المتصفح الخارجي"
+    override val browserTranslateCd = "ترجمة الصفحة"
+    override val browserCloseCd = "إغلاق المتصفح"
+    override val browserLoading = "جارٍ التحميل…"
+    override val browserSearchEngineTitle = "بحث"
+    override val browserOpenInBrowser = "خارجي"
+
+    // Annotations, Highlights, Color Picker, Sticky Notes
+    override val markupTitle = "التظليل والرسم"
+    override val markupPen = "قلم"
+    override val markupHighlighter = "مظلّل"
+    override val markupEraser = "ممحاة"
+    override val markupColor = "اللون"
+    override val markupThickness = "السُّمك"
+    override val markupClearPage = "مسح الصفحة"
+    override val markupDone = "تم"
+    override val stickyNoteTitle = "ملاحظة لاصقة"
+    override val stickyNoteHint = "دوّن ملاحظة سريعة على الهامش…"
+    override val stickyNoteColorLabel = "لون الورقة"
+    override val stickyNoteDelete = "حذف الملاحظة"
+    override val highlightDialogTitle = "تظليل مقطع"
+    override val highlightDialogColorLabel = "لون التظليل"
+    override val highlightDialogNoteHint = "ملاحظة اختيارية لهذا التظليل…"
+    override val highlightDialogApply = "تظليل"
+    override val colorPickerTitle = "اختيار لون مخصّص"
+    override val colorPickerHexLabel = "الرمز السداسي (Hex)"
+    override val colorPickerHue = "درجة اللون"
+    override val colorPickerSat = "التشبّع"
+    override val colorPickerBright = "السطوع"
+    override val colorPickerOpacity = "الشفافية"
+    override val colorPickerPresets = "ألوان سريعة"
+    override val colorPickerApply = "اعتماد اللون"
+    override val colorPickerPickFromScreen = "التقاط لون من الشاشة"
+    override val colorPickerScreenHint = "اسحب إصبعك في أي مكان على الشاشة لاختيار لون"
+    override val colorPickerReleaseToSelect = "ارفع إصبعك للاختيار"
+
+    // Visual Lens Search
+    override val readerLensCd = "عدسة البحث البصري"
+    override val lensTitle = "عدسة مارجيناليا"
+    override val lensSubtitleHint = "عدّل حجم الإطار فوق أي رسم أو نص أو مخطط أو عنصر للبحث عنه"
+    override val lensScanArea = "مسح المنطقة"
+    override val lensRescanArea = "إعادة المسح"
+    override val lensFullPage = "الصفحة كاملة"
+    override val lensResetFrame = "إعادة ضبط"
+    override val lensScanning = "جارٍ مسح المنطقة المحدّدة…"
+    override val lensAnalyzingHint = "التعرّف على المحتوى والبحث عن مطابقات الويب"
+    override val lensExtractedText = "النص داخل التحديد"
+    override val lensCopyText = "نسخ"
+    override val lensCopiedToast = "تم النسخ إلى الحافظة"
+    override val lensWebMatches = "مطابقات ويب دقيقة ومشابهة"
+    override val lensRelatedSearches = "عبارات البحث المقترحة"
+    override val lensSearchWeb = "نتائج الويب"
+    override val lensSearchImages = "مطابقات الصور"
+    override val lensSearchWiki = "ويكيبيديا"
+    override val lensNoDirectMatches = "لم ترجع روابط مباشرة—اضغط على نتائج الويب أو مطابقات الصور لتصفّح النتائج داخل التطبيق."
+    override val lensRetry = "إعادة المحاولة"
+    override val lensExpandSheetCd = "توسيع النتائج"
+    override val lensCollapseSheetCd = "تصغير النتائج"
+    override val lensOpenInAppNote = "يُفتح داخل التطبيق"
+    override val lensOfflineError = "يتطلّب البحث عبر العدسة اتصالاً بالإنترنت."
+    override val lensSaveCrop = "حفظ"
+    override val lensSavedToast = "تم حفظ الصورة في Pictures/Marginalia"
+    override val lensSaveImageAction = "حفظ الصورة"
+    override val lensPickImageTitle = "حفظ صورة من العدسة"
+    override val lensNoImagesFound = "لم يُعثر على صور قابلة للحفظ حالياً. جرّب الضغط المطوّل على الصورة مباشرة."
+
+    // Enum & Catalog mappers
+    override fun sortOptionLabel(option: SortOption) = when (option) {
+        SortOption.NAME -> "الاسم"
+        SortOption.SIZE -> "الحجم"
+        SortOption.PAGES -> "عدد الصفحات"
+        SortOption.PROGRESS -> "نسبة الإنجاز"
+        SortOption.RECENT -> "آخر قراءة"
+        SortOption.RECENTLY_ADDED -> "أُضيف مؤخراً"
+    }
+
+    override fun fontChoiceLabel(choice: ReaderFontChoice) = when (choice) {
+        ReaderFontChoice.LORA_SERIF -> "Lora Serif"
+        ReaderFontChoice.PLAYFAIR -> "Playfair"
+        ReaderFontChoice.JAKARTA_SANS -> "Jakarta Sans"
+        ReaderFontChoice.JETBRAINS_MONO -> "JetBrains Mono"
+    }
+
+    override fun paperThemeLabel(theme: ReaderPaperTheme) = when (theme) {
+        ReaderPaperTheme.CRISP_DAY -> "نهاري"
+        ReaderPaperTheme.CREAM_PARCHMENT -> "ورق عاجي"
+        ReaderPaperTheme.WARM_SEPIA -> "بني دافئ"
+        ReaderPaperTheme.CHARCOAL_NIGHT -> "ليلي"
+        ReaderPaperTheme.AMOLED_BLACK -> "أسود مطلق"
+    }
+
+    override fun marginSizeLabel(size: ReaderMarginSize) = when (size) {
+        ReaderMarginSize.COMPACT -> "ضيّقة"
+        ReaderMarginSize.BALANCED -> "متوازنة"
+        ReaderMarginSize.WIDE -> "واسعة"
+    }
+
+    override fun coverSizeLabel(size: ShelfCoverSize) = when (size) {
+        ShelfCoverSize.COMPACT -> "مصغّر"
+        ShelfCoverSize.STANDARD -> "قياسي"
+        ShelfCoverSize.COLLECTOR -> "عرض كبير"
+    }
+
+    override fun filterTabLabel(tab: LibraryFilterTab) = when (tab) {
+        LibraryFilterTab.ALL -> "الكل"
+        LibraryFilterTab.IN_PROGRESS -> "يتم قراءتها"
+        LibraryFilterTab.UNREAD -> "غير مقروءة"
+        LibraryFilterTab.COMPLETED -> "مكتملة"
+        LibraryFilterTab.PDF -> "PDF"
+        LibraryFilterTab.EPUB -> "EPUB"
+        LibraryFilterTab.VISUAL -> "مصوّرات (CBZ)"
+        LibraryFilterTab.TEXT -> "مستندات نصّية"
+    }
+
+    override fun flipStyleLabel(style: PageFlipStyle) = when (style) {
+        PageFlipStyle.SMOOTH_SLIDE -> "انزلاق سلس"
+        PageFlipStyle.BOOK_FOLD -> "طيّ الكتاب"
+        PageFlipStyle.PAPER_FOLD -> "ثني الورقة"
+        PageFlipStyle.PAGE_CURL_3D -> "التفاف ثلاثي الأبعاد"
+        PageFlipStyle.INSTANT -> "فوري"
+    }
+
+    override fun blueLightLabel(preset: BlueLightFilterPreset) = when (preset) {
+        BlueLightFilterPreset.OFF -> "إيقاف"
+        BlueLightFilterPreset.EVENING -> "مسائي"
+        BlueLightFilterPreset.CANDLELIGHT -> "ضوء شمعة"
+        BlueLightFilterPreset.DEEP_AMBER -> "كهرماني دافئ"
+    }
+
+    override fun tapZoneLabel(mode: TapZoneMode) = when (mode) {
+        TapZoneMode.LEFT_RIGHT -> "يمين / يسار"
+        TapZoneMode.TAP_ANYWHERE_NEXT -> "لمسة للتالي"
+        TapZoneMode.SWIPE_ONLY -> "السحب فقط"
+    }
+
+    override fun supportedLanguageLabel(lang: SupportedLanguage) = when (lang) {
+        SupportedLanguage.ENGLISH -> "الإنجليزية"
+        SupportedLanguage.ARABIC -> "العربية"
+        SupportedLanguage.FRENCH -> "الفرنسية"
+        SupportedLanguage.SPANISH -> "الإسبانية"
+        SupportedLanguage.GERMAN -> "الألمانية"
+        SupportedLanguage.ITALIAN -> "الإيطالية"
+        SupportedLanguage.PORTUGUESE -> "البرتغالية"
+        SupportedLanguage.RUSSIAN -> "الروسية"
+        SupportedLanguage.TURKISH -> "التركية"
+        SupportedLanguage.HINDI -> "الهندية"
+        SupportedLanguage.CHINESE -> "الصينية"
+        SupportedLanguage.JAPANESE -> "اليابانية"
+        SupportedLanguage.KOREAN -> "الكورية"
+    }
+
+    override fun ambientCategoryLabel(category: AmbientCategory) = when (category) {
+        AmbientCategory.RAIN_STORMS -> "مطر وعواصف"
+        AmbientCategory.WATER_SHORES -> "مياه وشواطئ"
+        AmbientCategory.WIND_FOREST -> "رياح وغابات"
+        AmbientCategory.HEARTH_COZY -> "دفء وسكينة"
+        AmbientCategory.STUDY_FOCUS -> "تركيز ومطالعة"
+    }
+
+    override fun soundName(id: String, fallback: String) = when (id) {
+        "gentle_rain" -> "مطر هادئ"
+        "thunderstorm" -> "عاصفة منتصف الليل"
+        "tin_roof_rain" -> "مطر على سقف الكوخ"
+        "window_rain" -> "مطر على الزجاج"
+        "rolling_thunder" -> "رعد بعيد"
+        "rainy_train" -> "قطار تحت المطر"
+        "ocean_shore" -> "أمواج الشاطئ"
+        "deep_swell" -> "هدير البحر العميق"
+        "babbling_brook" -> "جدول الغابة"
+        "waterfall" -> "شلال جبلي"
+        "harbor_foghorn" -> "ميناء منتصف الليل"
+        "tibetan_bowl" -> "الوعاء الرنّان"
+        "snowy_wind" -> "ريح الشتاء"
+        "pine_breeze" -> "نسيم الصنوبر"
+        "autumn_leaves" -> "أوراق الخريف"
+        "night_crickets" -> "مرج الليل"
+        "distant_owls" -> "وادي البوم"
+        "dawn_birds" -> "طيور الفجر"
+        "fireplace" -> "طقطقة المدفأة"
+        "campfire" -> "جمر المخيّم"
+        "cat_purr" -> "قطة نائمة"
+        "grandfather_clock" -> "ساعة البندول"
+        "vinyl_crackle" -> "أسطوانة فينيل"
+        "wind_chimes" -> "أجراس الشرفة"
+        "quiet_library" -> "مكتبة صامتة"
+        "page_turns" -> "الورق والريشة"
+        "coffee_shop" -> "مقهى الزاوية"
+        "summer_cicadas" -> "أواخر الصيف"
+        "brown_noise" -> "ضوضاء بنّية دافئة"
+        "pink_noise" -> "ضوضاء وردية ناعمة"
+        else -> fallback
+    }
+
+    override fun soundSubtitle(id: String, fallback: String) = when (id) {
+        "gentle_rain" -> "هطول ناعم ومتواصل فوق أوراق الشجر"
+        "thunderstorm" -> "مطر غزير يتخلّله رعد بعيد"
+        "tin_roof_rain" -> "طرق إيقاعي لطيف فوق سقف معدني"
+        "window_rain" -> "قطرات مكتومة تنساب فوق الزجاج"
+        "rolling_thunder" -> "أصداء منخفضة تتردّد خلف التلال"
+        "rainy_train" -> "هدير السكّة والمطر على نافذة المقصورة"
+        "ocean_shore" -> "أمواج متتابعة تداعب الرمال"
+        "deep_swell" -> "مدّ ليلي بطيء ومهدّئ للأعصاب"
+        "babbling_brook" -> "مياه عذبة تنساب فوق الحصى المصقول"
+        "waterfall" -> "تدفّق متواصل ورذاذ منعش"
+        "harbor_foghorn" -> "تموّجات الرصيف وصافرة ضباب بعيدة"
+        "tibetan_bowl" -> "رنين برونزي دافئ يبعث السكينة"
+        "snowy_wind" -> "هبوب شتوي بارد خلف النافذة"
+        "pine_breeze" -> "نسمات خفيفة تعبر بين أشجار الصنوبر"
+        "autumn_leaves" -> "حفيف الأوراق الجافة عند الغسق"
+        "night_crickets" -> "سكون المساء وصوت صراصير الليل"
+        "distant_owls" -> "هدوء الغابة ليلاً ونداء بوم خافت"
+        "dawn_birds" -> "زقزقة صباحية رقيقة بين الأغصان"
+        "fireplace" -> "حطب مشتعل ودفء يملأ المكان"
+        "campfire" -> "جمر متوهّج تحت هواء الليل العليل"
+        "cat_purr" -> "خرخرة هادئة ودافئة قرب المدفأة"
+        "grandfather_clock" -> "تكتكة بندول خشبي خافتة ومنتظمة"
+        "vinyl_crackle" -> "دفء الإبرة الكلاسيكية وخشخشتها الناعمة"
+        "wind_chimes" -> "رنّات خشبية ونحاسية رقيقة مع النسيم"
+        "quiet_library" -> "هدوء قاعة المطالعة ودفئها"
+        "page_turns" -> "حفيف الرقّ وتمرير الريشة برفق"
+        "coffee_shop" -> "أجواء مقهى دافئ وأصوات بعيدة خافتة"
+        "summer_cicadas" -> "همهمة ظهيرة صيفية تبعث الحنين"
+        "brown_noise" -> "طبقة صوتية عميقة تعزل الضجيج المحيط"
+        "pink_noise" -> "ستارة صوتية لطيفة ومتوازنة"
+        else -> fallback
+    }
+
+    override fun presetTitle(id: String, fallback: String) = when (id) {
+        "Rainy Café" -> "مقهى تحت المطر"
+        "Winter Hearth" -> "دفء المدفأة شتاءً"
+        "Ocean Study" -> "مطالعة قرب البحر"
+        "Midnight Library" -> "مكتبة منتصف الليل"
+        "Ancient Scriptorium" -> "دار المخطوطات"
+        "Midnight Train" -> "قطار منتصف الليل"
+        "Starlit Balcony" -> "شرفة تحت النجوم"
+        "Cabin Downpour" -> "مطر فوق الكوخ"
+        else -> fallback
+    }
+
+    override fun presetSubtitle(id: String, fallback: String) = when (id) {
+        "rainy_library" -> "مطر على الزجاج وسكون قاعة القراءة"
+        "cozy_fireplace" -> "دفء المدفأة وهدوء المساء"
+        "midnight_train" -> "رحلة ليلية ممطرة على السكّة"
+        "ocean_dawn" -> "أمواج هادئة وزقزقة الصباح"
+        "forest_retreat" -> "نسيم الصنوبر وجدول جارٍ"
+        "deep_focus" -> "عزل صوتي ناعم للتركيز العميق"
+        else -> fallback
+    }
+
+    override fun browserTabLabel(tabKey: String, fallback: String) = when (tabKey.uppercase()) {
+        "ALL" -> "الكل"
+        "IMAGES" -> "صور"
+        "VIDEOS" -> "فيديو"
+        "YOUTUBE" -> "يوتيوب"
+        "NEWS" -> "أخبار"
+        "WIKI" -> "ويكيبيديا"
+        else -> fallback
+    }
+}
